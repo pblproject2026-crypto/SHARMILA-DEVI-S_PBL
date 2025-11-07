@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4A6FA5;
+            --secondary: #6B8CBC;
+            --accent: #FF9A76;
+            --dark: #2D3047;
+            --light: #F7F9FC;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #F44336;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        /* Search Section */
+        .search-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-btn {
+            padding: 15px 25px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-btn:hover {
+            background: #ff7a4d;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .recent-searches {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .search-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-tag:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Current Weather */
+        .current-weather {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .current-weather.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .location {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .city-name {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .date-time {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .weather-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .temperature {
+            font-size: 4rem;
+            font-weight: 700;
+        }
+        
+        .weather-icon {
+            font-size: 5rem;
+            color: var(--accent);
+        }
+        
+        .weather-desc {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .detail-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .detail-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Forecast */
+        .forecast {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .forecast.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .forecast-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .forecast-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .forecast-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .forecast-day {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .forecast-icon {
+            font-size: 2rem;
+            margin: 10px 0;
+            color: var(--accent);
+        }
+        
+        .forecast-temp {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .temp-high {
+            font-weight: 600;
+        }
+        
+        .temp-low {
+            opacity: 0.7;
+        }
+        
+        /* Map Section */
+        .map-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .map-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .map-placeholder {
+            height: 300px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .weather-main {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .temperature {
+                font-size: 3rem;
+            }
+            
+            .weather-icon {
+                font-size: 4rem;
+            }
+            
+            .location {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .weather-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .forecast-container {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+            
+            .city-name {
+                font-size: 1.5rem;
+            }
+            
+            .temperature {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <span>WeatherDash</span>
+            </div>
+            <div class="date-time" id="current-date-time">Loading...</div>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" id="search-input" placeholder="Enter city name...">
+                <button class="search-btn" id="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <div class="recent-searches">
+                <div class="search-tag" data-city="New York">New York</div>
+                <div class="search-tag" data-city="London">London</div>
+                <div class="search-tag" data-city="Tokyo">Tokyo</div>
+                <div class="search-tag" data-city="Sydney">Sydney</div>
+                <div class="search-tag" data-city="Paris">Paris</div>
+            </div>
+        </div>
+        
+        <div class="current-weather" id="current-weather">
+            <div class="location">
+                <div class="city-name" id="city-name">City Name</div>
+                <div class="date-time" id="weather-date-time">Today</div>
+            </div>
+            
+            <div class="weather-main">
+                <div class="temperature" id="temperature">24°C</div>
+                <div class="weather-icon" id="weather-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+            </div>
+            
+            <div class="weather-desc" id="weather-desc">Sunny</div>
+            
+            <div class="weather-details">
+                <div class="detail-card">
+                    <div class="detail-value" id="feels-like">26°C</div>
+                    <div class="detail-label">Feels Like</div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-value" id="humidity">65%</div>
+                    <div class="detail-label">Humidity</div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-value" id="wind-speed">12 km/h</div>
+                    <div class="detail-label">Wind Speed</div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-value" id="pressure">1015 hPa</div>
+                    <div class="detail-label">Pressure</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="forecast" id="forecast">
+            <h2 class="section-title">5-Day Forecast</h2>
+            <div class="forecast-container" id="forecast-container">
+                <!-- Forecast cards will be generated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="map-section" id="map-section">
+            <h2 class="section-title">Weather Map</h2>
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i> Interactive weather map would appear here with a live API
+            </div>
+        </div>
+        
+        <footer>
+            <p>Weather Dashboard &copy; 2023 | Data updates every 15 minutes</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const currentDateTime = document.getElementById('current-date-time');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const searchTags = document.querySelectorAll('.search-tag');
+        const currentWeather = document.getElementById('current-weather');
+        const cityName = document.getElementById('city-name');
+        const weatherDateTime = document.getElementById('weather-date-time');
+        const temperature = document.getElementById('temperature');
+        const weatherIcon = document.getElementById('weather-icon');
+        const weatherDesc = document.getElementById('weather-desc');
+        const feelsLike = document.getElementById('feels-like');
+        const humidity = document.getElementById('humidity');
+        const windSpeed = document.getElementById('wind-speed');
+        const pressure = document.getElementById('pressure');
+        const forecast = document.getElementById('forecast');
+        const forecastContainer = document.getElementById('forecast-container');
+        const mapSection = document.getElementById('map-section');
+        
+        // Update current date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            currentDateTime.textContent = now.toLocaleDateString('en-US', options);
+        }
+        
+        // Initialize with a default city
+        function init() {
+            updateDateTime();
+            setInterval(updateDateTime, 60000); // Update every minute
+            
+            // Load default city weather
+            getWeatherData('London');
+        }
+        
+        // Get weather data (mock function - in a real app, this would call a weather API)
+        function getWeatherData(city) {
+            // Show loading state
+            currentWeather.classList.remove('active');
+            forecast.classList.remove('active');
+            mapSection.classList.remove('active');
+            
+            // In a real application, you would fetch data from a weather API here
+            // For this demo, we'll use mock data
+            setTimeout(() => {
+                // Mock current weather data
+                const currentData = {
+                    city: city,
+                    temperature: Math.floor(Math.random() * 30) + 10, // 10-40°C
+                    description: ['Sunny', 'Cloudy', 'Rainy', 'Partly Cloudy'][Math.floor(Math.random() * 4)],
+                    feelsLike: Math.floor(Math.random() * 30) + 10,
+                    humidity: Math.floor(Math.random() * 50) + 30, // 30-80%
+                    windSpeed: Math.floor(Math.random() * 20) + 5, // 5-25 km/h
+                    pressure: Math.floor(Math.random() * 30) + 1000 // 1000-1030 hPa
+                };
+                
+                // Mock forecast data
+                const forecastData = [];
+                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const today = new Date();
+                
+                for (let i = 1; i <= 5; i++) {
+                    const date = new Date(today);
+                    date.setDate(today.getDate() + i);
+                    
+                    forecastData.push({
+                        day: days[date.getDay()],
+                        high: Math.floor(Math.random() * 10) + 20, // 20-30°C
+                        low: Math.floor(Math.random() * 10) + 10, // 10-20°C
+                        icon: ['fa-sun', 'fa-cloud', 'fa-cloud-rain', 'fa-cloud-sun'][Math.floor(Math.random() * 4)]
+                    });
+                }
+                
+                // Update UI with weather data
+                updateCurrentWeather(currentData);
+                updateForecast(forecastData);
+                
+                // Show sections
+                currentWeather.classList.add('active');
+                forecast.classList.add('active');
+                mapSection.classList.add('active');
+            }, 800); // Simulate API delay
+        }
+        
+        // Update current weather display
+        function updateCurrentWeather(data) {
+            cityName.textContent = data.city;
+            weatherDateTime.textContent = 'Today';
+            temperature.textContent = `${data.temperature}°C`;
+            weatherDesc.textContent = data.description;
+            feelsLike.textContent = `${data.feelsLike}°C`;
+            humidity.textContent = `${data.humidity}%`;
+            windSpeed.textContent = `${data.windSpeed} km/h`;
+            pressure.textContent = `${data.pressure} hPa`;
+            
+            // Update weather icon based on description
+            let iconClass = 'fa-sun'; // default
+            if (data.description.includes('Cloud')) iconClass = 'fa-cloud';
+            if (data.description.includes('Rain')) iconClass = 'fa-cloud-rain';
+            if (data.description.includes('Partly')) iconClass = 'fa-cloud-sun';
+            
+            weatherIcon.innerHTML = `<i class="fas ${iconClass}"></i>`;
+        }
+        
+        // Update forecast display
+        function updateForecast(data) {
+            forecastContainer.innerHTML = '';
+            
+            data.forEach(day => {
+                const forecastCard = document.createElement('div');
+                forecastCard.className = 'forecast-card';
+                
+                forecastCard.innerHTML = `
+                    <div class="forecast-day">${day.day}</div>
+                    <div class="forecast-icon">
+                        <i class="fas ${day.icon}"></i>
+                    </div>
+                    <div class="forecast-temp">
+                        <span class="temp-high">${day.high}°</span>
+                        <span class="temp-low">${day.low}°</span>
+                    </div>
+                `;
+                
+                forecastContainer.appendChild(forecastCard);
+            });
+        }
+        
+        // Event Listeners
+        searchBtn.addEventListener('click', () => {
+            const city = searchInput.value.trim();
+            if (city) {
+                getWeatherData(city);
+                searchInput.value = '';
+            }
+        });
+        
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchBtn.click();
+            }
+        });
+        
+        searchTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const city = tag.getAttribute('data-city');
+                getWeatherData(city);
+            });
+        });
+        
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
